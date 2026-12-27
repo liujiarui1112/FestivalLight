@@ -1,0 +1,2 @@
+ace51a85c72349e020ee845c4057465d7c11dca01f9272a6c10e3b37c439ede0  FestivalLight-1.0.1-guide.docx
+9f90eaac2cb10a40834683fb9a3f901f4d10dcb7f96a51cb3c20f959dac838a9  FestivalLight-1.0.0-guide.docx

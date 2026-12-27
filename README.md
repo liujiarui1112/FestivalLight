@@ -6,6 +6,8 @@
 
 [下载本版](https://github.com/liujiarui1112/FestivalLight/releases/tag/v1.0.1) · [全部版本](https://github.com/liujiarui1112/FestivalLight/releases) · [更新记录](CHANGELOG.md) · [SHA-256](SHA256SUMS.txt)
 
+[各版说明文档](docs/README.md) · [安装手册（Word）](https://github.com/liujiarui1112/FestivalLight/releases/download/v1.0.1/FestivalLight-1.0.1-guide.docx)
+
 ## 本版内容
 
 改用五档客户端亮度的平均效果校准暗部，降低高亮度档画面过亮的问题。
