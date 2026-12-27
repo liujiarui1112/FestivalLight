@@ -1,1 +1,1 @@
-7f154188083d512da9dbbd1315ed4a48bb566052ccf289d2c0d7a6cbab7ba089  FestivalLight-1.0.0-paper26.2.jar
+6883ba931ecfa37ee5dc628dc68fe7ea51c662017e2c337e803ce1a79abbcd6f  FestivalLight-1.0.1-paper26.2.jar

@@ -36,12 +36,36 @@ class LightPackTest {
         var frame = frames.get(0).getAsJsonObject();
         assertEquals(0, frame.get("ticks").getAsInt());
 
-        // Neutral light, zero sky and block light, no status effects. Round up to one RGB step.
-        double base = 10.0 / 255.0;
-        double atFive = base + 5 * (1 - Math.pow(1 - base, 4) - base);
-        int unit = (int) Math.ceil(atFive * 255.0);
-        assertEquals(149, unit);
-        assertEquals("#%02X%02X%02X".formatted(unit, unit, unit), frame.get("value").getAsString());
+        String color = frame.get("value").getAsString();
+        assertEquals("#585858", color);
+        int chosen = Integer.parseInt(color.substring(1, 3), 16);
+
+        // 26.2, unlit surfaces, no status effects. Match the five equally weighted
+        // vanilla slider positions against gamma 5 on the original #0A0A0A ambient.
+        double target = brightness(10, 5.0);
+        double delta = Math.abs(average(chosen) - target);
+        assertTrue(delta < 1.0 / 255.0);
+        for (int step = 0; step <= 255; step++) {
+            assertTrue(delta <= Math.abs(average(step) - target));
+        }
+    }
+
+    private static double brightness(int value, double gamma) {
+        double raw = value / 255.0;
+        return raw + gamma * (1 - Math.pow(1 - raw, 4) - raw);
+    }
+
+    private static double average(int value) {
+        double sum = 0;
+        for (int slider = 0; slider <= 4; slider++) sum += brightness(value, slider / 4.0);
+        return sum / 5.0;
+    }
+
+    @Test void referenceIsTheMeanNotTheMinimum() {
+        double target = brightness(10, 5.0);
+        assertTrue(brightness(88, 0.0) < target);
+        assertTrue(brightness(88, 1.0) > target);
+        assertTrue(Math.abs(average(88) - target) < Math.abs(average(149) - target));
     }
 
     @Test void paper262Only() throws Exception {

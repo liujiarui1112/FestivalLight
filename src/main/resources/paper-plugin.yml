@@ -1,5 +1,5 @@
 name: FestivalLight
-version: '1.0.0'
+version: '1.0.1'
 main: com.xauatcraft.festivallight.FestivalLight
 bootstrapper: com.xauatcraft.festivallight.LightBootstrap
 api-version: '26.2'

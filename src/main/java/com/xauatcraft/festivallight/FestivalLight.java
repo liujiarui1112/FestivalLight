@@ -12,6 +12,6 @@ public final class FestivalLight extends JavaPlugin {
             getLogger().severe(id + " is not enabled. Check data pack discovery and restart Paper.");
             return;
         }
-        getLogger().info(id + " enabled | #959595 | minecraft:universal | all players");
+        getLogger().info(id + " enabled | #585858 | minecraft:universal | all players");
     }
 }
