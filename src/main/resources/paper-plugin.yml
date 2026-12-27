@@ -1,0 +1,6 @@
+name: FestivalLight
+version: '1.0.0'
+main: com.xauatcraft.festivallight.FestivalLight
+bootstrapper: com.xauatcraft.festivallight.LightBootstrap
+api-version: '26.2'
+description: '全服活动环境光，自动提高暗部可见度。'

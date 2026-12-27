@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "FestivalLight | Ambient light for all players",
+    "min_format": [
+      107,
+      1
+    ],
+    "max_format": [
+      107,
+      1
+    ]
+  }
+}
