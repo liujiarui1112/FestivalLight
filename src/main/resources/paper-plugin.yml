@@ -1,6 +1,10 @@
 name: FestivalLight
-version: '1.0.1'
+version: '1.1.0'
 main: com.xauatcraft.festivallight.FestivalLight
 bootstrapper: com.xauatcraft.festivallight.LightBootstrap
 api-version: '26.2'
-description: '全服活动环境光，自动提高暗部可见度。'
+description: '全服暗部平均亮度控制，默认目标为伽马 5。'
+permissions:
+  festivallight.admin:
+    description: '查看和设置全服暗部平均亮度'
+    default: op

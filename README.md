@@ -1,48 +1,32 @@
 # 活动环境光 · FestivalLight
 
-**1.0.1** · Minecraft Java 26.2 · Paper · Java 25
+**1.1.0** · Minecraft Java 26.2 · Paper 26.2 build 133 · Java 25
 
-通过 Paper 内置数据包调节活动场景的暗部亮度，保留昼夜变化。
+在服务端调整暗处的基础亮度，保留昼夜变化。玩家用原版客户端即可看到效果，无需模组、资源包或夜视药水。
 
-[下载本版](https://github.com/liujiarui1112/FestivalLight/releases/tag/v1.0.1) · [全部版本](https://github.com/liujiarui1112/FestivalLight/releases) · [更新记录](CHANGELOG.md) · [SHA-256](SHA256SUMS.txt)
+[下载插件 JAR](https://github.com/liujiarui1112/FestivalLight/releases/download/v1.1.0/FestivalLight-1.1.0-paper26.2.jar) · [安装手册（Word）](https://github.com/liujiarui1112/FestivalLight/releases/download/v1.1.0/FestivalLight-1.1.0-guide.docx) · [在线说明](docs/v1.1.0/guide.md) · [本版发布页](https://github.com/liujiarui1112/FestivalLight/releases/tag/v1.1.0)
 
-[各版说明文档](docs/README.md) · [安装手册（Word）](https://github.com/liujiarui1112/FestivalLight/releases/download/v1.0.1/FestivalLight-1.0.1-guide.docx)
+## 安装和升级
 
-## 本版内容
+首次安装时把 `FestivalLight-1.1.0-paper26.2.jar` 放入 Paper 子服的 `plugins/` 目录。已有 1.0.1 时，将新版放入 `plugins/update/`，保留原有数据目录。完整重启后用 `/festivallight` 核对。
 
-改用五档客户端亮度的平均效果校准暗部，降低高亮度档画面过亮的问题。
+## 在游戏中调亮度
 
-| 文件 | 用途 |
+默认由 OP 或具有 `festivallight.admin` 权限的用户操作。控制台使用时省略开头的斜杠。
+
+| 指令 | 效果 |
 | --- | --- |
-| [FestivalLight-1.0.1-paper26.2.jar](https://github.com/liujiarui1112/FestivalLight/releases/download/v1.0.1/FestivalLight-1.0.1-paper26.2.jar) | 服务端插件 |
+| `/festivallight` | 查询当前目标和环境光颜色 |
+| `/festivallight 3` | 把全服暗部目标调到 3，对应 `#2E2E2E` |
+| `/festivallight 4.5` | 使用小数微调，所有世界立即同步 |
+| `/festivallight reset` | 恢复默认值 5，与 1.0.1 的目标一致 |
 
-## 快速开始
+首次安装默认目标为 **5**。设置保存在 `plugins/FestivalLight/brightness.txt`，再次调整无需重启。主世界、下界、末地以及新加载的世界共用目标。插件不会改变方块光照、时间或刷怪条件。
 
-停服后把 JAR 放入 Paper 的 `plugins/` 目录，启动服务端。升级时先备份数据目录，移走同名旧版，只保留一份 JAR。
+目标值以原版五档亮度的平均观感为基准。服务器不读取或修改玩家的伽马值，个人亮度和光影会影响实际效果。目标约为 8.84 时暗部已接近全亮。设为 0 仍会覆盖环境光，恢复原版光照需正常停服并移走插件。
 
-无需客户端模组或指令。重启后在控制台查看 `FestivalLight` 的启用日志。
+## 构建与验证
 
-## 效果
+在仓库根目录使用 JDK 25 和 Maven 3.9 运行 `mvn clean package`，生成 `target/FestivalLight-1.1.0.jar`。当前实测环境为 Paper 26.2 build 133，升级服务端版本后请先在测试服验证。
 
-1.0.1 将校准目标改为暗部平均观感接近伽马 5。1.0.0 以客户端亮度最低档为基准，在较高档位下画面容易过亮。新版保留更多明暗层次。
-
-在主世界的无天空光、无方块光、无夜视场景中，依次用客户端原版亮度 0%、25%、50%、75%、100% 实拍同一画面，取五幅画面的等权平均值，与原始环境光下伽马 5 的画面对比。该标尺不依赖服务器玩家的实际亮度分布。服务器不会读取或修改个人设置。低亮度档可能比参考画面暗，高亮度档可能更亮，光影包等会影响呈现。
-
-## 构建和部署
-
-1. 在源码目录使用 JDK 25 和 Maven 3.9 运行 `mvn clean package`。构建结果为 `target/FestivalLight-1.0.1.jar`。发行文件 `FestivalLight-1.0.1-paper26.2.jar` 仅在名称上注明适用版本。
-2. 首装时将发行 JAR 放到 Paper 子服的 `plugins` 目录。若已装 1.0.0 且使用 Paper 默认更新目录，将新版放到 `plugins/update`，保留运行中的旧文件，完整重启时 Paper 会替换旧版。勿在 `plugins` 根目录同时放两个版本。若更新目录已改名，按 `bukkit.yml` 中的 `settings.update-folder` 操作。
-3. 正常重启后检查 `logs/latest.log`，应仅有一份 FestivalLight 启用，版本为 1.0.1，并出现 `FestivalLight/ambient enabled | #585858 | minecraft:universal | all players`。也可用 `/datapack list enabled` 核对。
-4. 要恢复原版光照，请正常停服，移走本插件的 JAR，确认更新目录中没有待安装的同名插件，再启动。无需修改存档。要退回原版插件效果，可在停服时换回 1.0.0。
-
-## 实现与校验
-
-LightBootstrap 通过 Paper 的 DATAPACK_DISCOVERY 注册内置数据包，向 minecraft:universal 时间线标签追加常量轨道。轨道只设置 minecraft:visual/ambient_light_color 为 #585858。FestivalLight 在启用时检查数据包。无逐刻任务和逐玩家循环，不改方块光照、刷怪条件、时间、天气或玩家状态。
-
-以 26.2 中性环境光通道值 x 和伽马 g 计算暗部响应 x + g × (1 − (1 − x)⁴ − x)。测试以原版通道值 10/255、g = 5 为目标，遍历 256 个灰阶寻找五档平均响应最接近的值，选出 88/255。运行 `mvn test` 检查校准、资源格式、追加式标签和唯一视觉属性。
-
-在隔离 Paper 26.2 build 133 上，从 1.0.0 经更新目录升级。使用 26.2 原版渲染实拍 800 × 450 像素室内材质墙，天空光与方块光均为 0。对每张 PNG 的 RGB 通道按 0.2126、0.7152、0.0722 加权取全帧均值（0–255），再对五档等权平均。参考画面为 57.453，旧版为 76.913，新版为 57.456。室外夜间中央暗墙的固定区域参考为 63.005，新版为 62.997。这些数值用于复核同机位截图，无法代表所有场景的亮度。
-
-[Paper 更新说明](https://docs.papermc.io/paper/updating/) · [Paper 内置数据包](https://docs.papermc.io/paper/dev/lifecycle/datapacks/) · [Mojang 环境光属性](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-1)
-
-[仙建 Minecraft 项目目录](https://github.com/liujiarui1112/XAUAT-mod)
+[各版手册](docs/README.md) · [更新记录](CHANGELOG.md) · [JAR 校验值](SHA256SUMS.txt) · [手册校验值](docs/SHA256SUMS.txt) · [全部发布](https://github.com/liujiarui1112/FestivalLight/releases) · [仙建 Minecraft 项目目录](https://github.com/liujiarui1112/XAUAT-mod)
